@@ -9,11 +9,10 @@ A simple and scalable recommender systems library for Python.
 - **Baseline Models**: Random and Most Popular recommenders included
 - **Extensible**: Easy to add new models through abstract base class
 - **Evaluation Tools**: Built-in metrics for recommendation quality assessment
-- **Dataset Utilities**: Pre-built loaders for MovieLens and CSV datasets
 
 ## Installation
 
-### From PyPI (when published)
+### From PyPI (upcoming...)
 
 ```bash
 pip install osiro
@@ -24,14 +23,6 @@ pip install osiro
 ```bash
 # Install directly from GitHub
 pip install git+https://github.com/yourusername/osiro.git
-
-# Or clone and install in editable mode
-git clone https://github.com/yourusername/osiro.git
-cd osiro
-pip install -e .
-
-# With development dependencies
-pip install -e ".[dev]"
 ```
 
 ### Using UV (recommended for development)
@@ -80,40 +71,6 @@ results = evaluate_model(model, test, k_values=[5, 10])
 print(f"Evaluation results: {results}")
 ```
 
-### Using MovieLens Datasets
-
-```python
-from osiro.data import load_movielens
-from osiro import RandomModel, MostPopularModel
-from osiro.evaluation import evaluate_model
-
-# Load MovieLens 100k
-dataset = load_movielens('path/to/ml-100k/u.data', variant='100k')
-
-# Or load MovieLens 1M
-# dataset = load_movielens('path/to/ml-1m/ratings.dat', variant='1m')
-
-# Display dataset info
-dataset.info()
-
-# Split data
-train, test = dataset.split_train_test(test_ratio=0.2, random_state=42)
-
-# Compare models
-models = {
-    'Random': RandomModel(random_state=42),
-    'MostPopular (Count)': MostPopularModel(popularity_metric='count'),
-    'MostPopular (Average)': MostPopularModel(popularity_metric='average'),
-}
-
-for name, model in models.items():
-    model.fit(train)
-    results = evaluate_model(model, test, k_values=[5, 10, 20])
-    print(f"\n{name}:")
-    for metric, value in results.items():
-        print(f"  {metric}: {value:.4f}")
-```
-
 ## Available Models
 
 ### RandomModel
@@ -130,16 +87,13 @@ recommendations = model.recommend(user_id=1, n_recommendations=10)
 
 ### MostPopularModel
 
-Recommends the most popular items based on interaction count or average rating.
+Recommends the most popular items based on interaction count.
 
 ```python
 from osiro import MostPopularModel
 
 # Based on interaction count
-model = MostPopularModel(popularity_metric='count')
-
-# Or based on average rating
-model = MostPopularModel(popularity_metric='average')
+model = MostPopularModel()
 
 model.fit(train)
 recommendations = model.recommend(user_id=1, n_recommendations=10)
@@ -291,53 +245,6 @@ class MyCustomModel(BaseModel):
         return recommendations  # List of (item_id, score) tuples
 ```
 
-## Data Loaders
-
-### MovieLens
-
-```python
-from osiro.data import load_movielens
-
-# MovieLens 100k (tab-separated)
-dataset_100k = load_movielens('ml-100k/u.data', variant='100k')
-
-# MovieLens 1M (double-colon separated)
-dataset_1m = load_movielens('ml-1m/ratings.dat', variant='1m')
-```
-
-### CSV Files
-
-```python
-from osiro.data import load_csv_dataset
-
-dataset = load_csv_dataset(
-    'ratings.csv',
-    user_col='userId',
-    item_col='movieId',
-    rating_col='rating',
-    rating_range=(1, 5),
-    sep=',',  # pandas kwargs
-    header=0
-)
-```
-
-## Running Tests
-
-Test the library with MovieLens datasets:
-
-```bash
-# Run the MovieLens test script
-python test_movielens.py
-
-# Or with UV
-uv run python test_movielens.py
-```
-
-This will:
-- Download MovieLens 100K and 1M datasets automatically
-- Store data in `movielens_data/` directory
-- Train and evaluate Random and MostPopular models
-- Display comprehensive performance metrics
 
 ## Project Structure
 
@@ -365,7 +272,6 @@ osiro/
 - Python >= 3.10
 - numpy >= 2.2.6
 - pandas >= 2.3.3
-- scikit-learn >= 1.7.2
 
 ## Future Extensions
 
@@ -379,11 +285,4 @@ The library is designed to be easily extensible. Planned additions include:
 - More evaluation metrics
 - Cross-validation utilities
 - Hyperparameter tuning
-
-## License
-
-[Specify your license here]
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+- Common dataset loading

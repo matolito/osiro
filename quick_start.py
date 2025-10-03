@@ -51,7 +51,7 @@ def main():
     print("   ✓ Random model trained")
     
     # Most popular model (by count)
-    popular_model = MostPopularModel(popularity_metric='count')
+    popular_model = MostPopularModel()
     popular_model.fit(train)
     print("   ✓ Most Popular model trained")
     
