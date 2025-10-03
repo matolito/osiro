@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osiro"
+version = "0.1.0"
+description = "A scalable library for recommender systems with support for statistical and neural models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Matias", email = "your.email@example.com"}
+]
+maintainers = [
+    {name = "Matias", email = "your.email@example.com"}
+]
+keywords = ["recommender-systems", "collaborative-filtering", "recommendation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+]
+
+dependencies = [
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black[jupyter]>=25.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/matolito/osiro"
+Repository = "https://github.com/matolito/osiro"
+Documentation = "https://github.com/matolito/osiro#readme"
+Issues = "https://github.com/matolito/osiro/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["osiro*"]
+exclude = ["tests*", "examples*"]
